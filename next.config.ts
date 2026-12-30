@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  env: {
-    GITHUB_TOKEN: process.env.GITHUB_TOKEN,
-    GITHUB_USERNAME: process.env.GITHUB_USERNAME,
+  devIndicators: false,
+  async redirects() {
+    return ["commits", "projects"].map((section) => ({
+      source: "/" + section,
+      destination: "/2025/" + section,
+      permanent: true,
+    }));
   },
 };
 

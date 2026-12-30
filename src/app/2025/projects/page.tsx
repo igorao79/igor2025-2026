@@ -54,8 +54,8 @@ export default function Projects() {
       description: "Персональный сайт-портфолио с современным дизайном и анимациями. Создан с использованием Next.js, TypeScript и Tailwind CSS.",
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
       features: ["Адаптивный дизайн", "Pixel Snow анимация", "HeroUI галерея", "SEO оптимизация"],
-      github: "https://github.com/username/portfolio",
-      demo: "https://portfolio-demo.vercel.app"
+      github: "https://github.com/igorao79/portfolio",
+      demo: ""
     },
     {
       name: "SoulCycle",
@@ -112,7 +112,7 @@ export default function Projects() {
       <div className="container mx-auto px-4 py-4">
         {/* Header */}
         <div className="text-center mb-16">
-          <Link href="/" className="text-purple-400 hover:text-purple-300 mb-4 inline-block">
+          <Link href="/2025" className="text-purple-400 hover:text-purple-300 mb-4 inline-block">
             ← Назад к итогам
           </Link>
           <h1 className="text-4xl font-bold text-white mb-4 drop-shadow-lg flex items-center justify-center gap-3">
@@ -120,7 +120,7 @@ export default function Projects() {
             Мои проекты
           </h1>
           <p className="text-xl text-white drop-shadow-lg mb-8">
-            Серьезные проекты, над которыми я работал в 2025-2026 году
+            Серьезные проекты, над которыми я работал в 2025 году
           </p>
 
           {/* Projects Grid */}
@@ -220,22 +220,22 @@ export default function Projects() {
 
               {/* Links */}
               <div className="flex gap-4 pt-4 border-t border-gray-700">
-                <a
+                {projectDetails[selectedProject].github && <a
                   href={projectDetails[selectedProject].github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors text-center font-medium border border-gray-600"
                 >
                   GitHub
-                </a>
-                <a
+                </a>}
+                {projectDetails[selectedProject].demo && <a
                   href={projectDetails[selectedProject].demo}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors text-center font-medium"
                 >
                   Демо
-                </a>
+                </a>}
               </div>
             </div>
           </div>

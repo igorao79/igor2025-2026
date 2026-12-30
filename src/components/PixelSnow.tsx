@@ -261,9 +261,14 @@ export default function PixelSnow({
     const container = containerRef.current;
     if (!container) return;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.createElement("canvas");
+    if (!canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: false })) return;
+
     const scene = new Scene();
     const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const renderer = new WebGLRenderer({
+      canvas,
       antialias: false,
       alpha: true,
       premultipliedAlpha: false,

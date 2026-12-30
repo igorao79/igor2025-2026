@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Итоги года · igorao79
 
-## Getting Started
+Личный архив проектов и активности на GitHub. Сайт работает на Next.js с App Router.
 
-First, run the development server:
+## Локальный запуск
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Используйте Node.js 22.18+ и npm. В папке проекта выполните `npm ci` при первой установке, затем `npm run dev`. Откройте адрес, который покажет терминал.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `npm test` проверяет границы года, календарь и обложки.
+- `npm run lint` проверяет исходный код.
+- `npm run build` и `npm start` собирают и запускают рабочую версию.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Как появляется новый год
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+На каждом запросе главной страницы сервер формирует список от текущего года UTC до 2025-го. После полуночи 1 января достаточно открыть или обновить страницу. Каждый новый год получает свой адрес, обложку и отдельную статистику. Новая сборка и планировщик для этого не нужны.
 
-## Learn More
+- `/2025` хранит исходный зимний дизайн, галерею проектов и снимок старого календаря. Его 1 386 вкладов включают все виды активности GitHub.
+- `/2026` и следующие годы используют единый шаблон в `src/app/[year]`. На 2027 год уже подготовлена обложка с обсерваторией. Дальше обложки чередуются, меняя палитру.
+- `/api/commits?year=2026` отдаёт счётчик коммитов и массив активности по дням. Без параметра сохранён формат старого отчёта за 2025 год.
 
-To learn more about Next.js, take a look at the following resources:
+## GitHub
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Данные запрашиваются при посещении страницы. Срок кэша успешных ответов — один час. Следующее посещение после истечения срока запускает обновление. Это не отдельная база данных. Если репозиторий удалить или скрыть, он может исчезнуть из будущих ответов GitHub даже за прошлый год.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+В список проектов входят собственные публичные репозитории, созданные в выбранном году. Форки исключены. В календаре видны все вклады, включая задачи и пул-реквесты. Поэтому общее число действий обычно больше числа коммитов.
 
-## Deploy on Vercel
+Переменные задаются на сервере в `.env.local` или настройках хостинга.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `GITHUB_USERNAME` по умолчанию равен `igorao79`.
+- `GITHUB_TOKEN` необязателен. При его наличии сервер запрашивает календарь и число коммитов через GraphQL. Видимость вкладов определяется правами токена. Не добавляйте токен в репозиторий.
+- Без токена используются публичный поиск коммитов и открытый календарь профиля. Публичный поиск может показывать меньше коммитов. При изменениях разметки профиля резервный календарь может стать недоступен.
+- При сбое GitHub для 2026 года есть локальный снимок от 30 декабря в `src/data/2026.json`. Другие годы при сбое показывают сообщение и возможность повторить запрос.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Для публикации нужен сервер Next.js с доступом к GitHub. При работе на Vercel достаточно стандартной сборки Next.js.
